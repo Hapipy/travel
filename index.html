@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>暮らすように旅をして世界を広げる</title>
+<title>暮らすように旅する</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Zen+Maru+Gothic:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -426,9 +426,9 @@ function renderMemories() {
       </div>
       <div><div class="cat-en">${cat.en}</div><div class="cat-ja">${cat.ja}</div></div>
       <div class="counter-row">
-        <button class="inc-btn" style="background:#fce0ec;color:#c090a8" onclick="bump('${cat.key}',-1)">−</button>
+        <button class="inc-btn" style="background:#fce0ec;color:#c090a8;${isEdit?'':'opacity:.35;cursor:default'}" onclick="bump('${cat.key}',-1)">−</button>
         <div class="count-num">${cnt}</div>
-        <button class="inc-btn" style="background:var(--pink);color:#fff" onclick="bump('${cat.key}',1)">+</button>
+        <button class="inc-btn" style="background:var(--pink);color:#fff;${isEdit?'':'opacity:.35;cursor:default'}" onclick="bump('${cat.key}',1)">+</button>
       </div>`;
     grid.appendChild(card);
   });
@@ -443,10 +443,12 @@ function renderMemories() {
 }
 
 function bump(key, delta) {
+  if (!isEdit) return;
   counters[key] = Math.max(0, (counters[key]||0)+delta);
   saveAll(); renderMemories();
 }
 function deleteCat(key) {
+  if (!isEdit) return;
   if (!confirm('このカテゴリを削除しますか？')) return;
   cats = cats.filter(c=>c.key!==key);
   saveAll(); renderMemories();
