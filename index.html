@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮らすように旅をして世界を広げる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Zen+Maru+Gothic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:#E8A0BF; --purple:#C9A0DC; --green:#A8D8B9;
+  --peach:#F7C59F; --blue:#9EC8E8; --rose:#FFB7C5;
+  --bg: #fff0f4; --bg2:#fde8f0; --bg3:#f5e8f8;
+  --card:#fff5f7; --border:#f0c8d8;
+  --text:#6a3050; --muted:#c090a8; --accent:#d07090;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 40%,var(--bg3) 100%);
+  font-family:'Nunito','Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;
+  color:var(--text);
+}
+::-webkit-scrollbar{height:4px;width:4px;background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:4px}
+
+/* ── layout ── */
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+
+/* ── header ── */
+.header{margin-bottom:24px}
+.header-eyebrow{font-size:10px;letter-spacing:4px;color:var(--muted);font-family:'Cormorant Garamond',serif;margin-bottom:6px}
+.header-title{font-size:26px;font-weight:700;font-family:'Cormorant Garamond',serif;letter-spacing:.5px;color:#9a5070;line-height:1.2;margin-bottom:5px}
+.header-title em{font-style:italic;color:var(--pink)}
+.header-sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;font-family:'Nunito',sans-serif;font-weight:400}
+
+/* ── lock badge ── */
+.lock-row{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.lock-badge{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--border);border-radius:30px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s}
+.lock-badge:hover{border-color:var(--pink);color:var(--accent)}
+.lock-badge.unlocked{background:var(--pink);color:#fff;border-color:var(--pink)}
+.pw-form{display:flex;gap:6px}
+.pw-input{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--text);font-family:inherit;outline:none;width:130px}
+.pw-input:focus{border-color:var(--pink)}
+
+/* ── tabs ── */
+.tabs{display:flex;gap:6px;background:#fce0ec;border-radius:40px;padding:4px;width:fit-content;margin-bottom:24px}
+.tab{cursor:pointer;border:none;background:none;font-family:inherit;font-size:12px;font-weight:700;padding:7px 18px;border-radius:30px;transition:all .2s;letter-spacing:.5px;color:var(--muted)}
+.tab.active{background:var(--pink);color:#fff;box-shadow:0 4px 14px rgba(232,160,191,.4)}
+
+/* ── timeline ── */
+.tl-scroll{overflow-x:auto;padding-bottom:8px}
+.tl-inner{min-width:820px;position:relative}
+.tl-months{position:relative;height:20px;margin-left:140px;margin-bottom:6px}
+.month-label{position:absolute;transform:translateX(-50%);font-size:9px;color:#d0a0b8;font-family:'Cormorant Garamond',serif;font-weight:600;white-space:nowrap;letter-spacing:1px}
+.divider-2027{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(232,160,191,.5),transparent);pointer-events:none;z-index:1}
+.divider-label{position:absolute;top:4px;transform:translateX(-50%);font-size:9px;color:var(--pink);letter-spacing:2px;white-space:nowrap}
+.trip-rows{margin-top:4px}
+.trip-row{display:flex;align-items:center;margin-bottom:8px}
+.trip-label{width:140px;min-width:140px;font-size:10px;font-weight:700;color:#9a6070;text-align:right;padding-right:12px;white-space:nowrap;letter-spacing:.3px}
+.trip-track{position:relative;flex:1;height:30px}
+.track-bg{position:absolute;inset:8px 0;background:#fce8f0;border-radius:4px}
+.trip-bar{position:absolute;top:3px;bottom:3px;border-radius:6px;display:flex;align-items:center;padding-left:8px;overflow:hidden;z-index:2;transition:filter .15s,transform .15s;cursor:pointer}
+.trip-bar:hover{filter:brightness(1.1);transform:scaleY(1.08)}
+.trip-bar span{font-size:9px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:.5px;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.goals-row{margin-top:16px;display:flex}
+.goals-label{width:140px;min-width:140px;font-size:9px;font-weight:700;color:#d0a0b8;text-align:right;padding-right:12px;padding-top:18px;letter-spacing:2px;font-family:'Cormorant Garamond',serif}
+.goals-track{position:relative;flex:1;height:64px}
+.goals-line{position:absolute;top:28px;left:0;right:0;height:1px;background:#f0d0e0}
+.goal-pin{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:3;transition:transform .15s;cursor:pointer}
+.goal-pin:hover{transform:translateX(-50%) translateY(-3px)}
+.goal-badge{font-size:8px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;margin-bottom:2px;color:#fff;letter-spacing:.5px}
+.goal-line{width:1px;height:10px}
+.goal-dot{width:5px;height:5px;border-radius:50%}
+.goal-text{font-size:7px;color:#c090a8;margin-top:3px;white-space:nowrap;text-align:center;max-width:72px;line-height:1.3}
+.today-line{position:absolute;top:0;bottom:0;width:1px;background:var(--pink);opacity:.4;z-index:1}
+.today-text{position:absolute;bottom:-14px;transform:translateX(-50%);font-size:8px;color:var(--pink);white-space:nowrap;font-weight:700}
+
+/* ── stats ── */
+.stats-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.stat-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:10px 16px}
+.stat-label{font-size:8px;color:var(--muted);letter-spacing:1px;margin-bottom:2px}
+.stat-value{font-size:20px;font-weight:700;color:var(--accent);font-family:'Cormorant Garamond',serif}
+.btn-row{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ── buttons ── */
+.btn{cursor:pointer;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;font-family:inherit;letter-spacing:.5px;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-soft{background:#f0d8e8;color:#9a6070}
+.btn-danger{background:#fce0ec;color:#d07090}
+
+/* ── memories ── */
+.mem-hero{background:linear-gradient(135deg,var(--pink),var(--purple));border-radius:16px;padding:16px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;box-shadow:0 6px 24px rgba(200,120,160,.25)}
+.mem-total{font-size:38px;font-family:'Cormorant Garamond',serif;font-weight:700;color:#fff}
+.mem-hero-text{font-size:12px;font-weight:700;color:#fff;letter-spacing:1px}
+.mem-hero-sub{font-size:11px;color:rgba(255,255,255,.8)}
+.counter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.counter-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s,transform .15s}
+.counter-card:hover{box-shadow:0 6px 24px rgba(200,120,160,.18);transform:translateY(-2px)}
+.cat-icon{font-size:26px;line-height:1}
+.cat-en{font-size:11px;font-weight:700;color:#9a6070;letter-spacing:.5px}
+.cat-ja{font-size:9px;color:var(--muted);letter-spacing:.5px}
+.counter-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.inc-btn{cursor:pointer;border:none;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;transition:transform .1s;font-family:inherit}
+.inc-btn:hover{transform:scale(1.15)}
+.count-num{font-size:22px;font-weight:700;color:#d070a0;font-family:'Cormorant Garamond',serif;min-width:32px;text-align:center}
+.add-cat-card{background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .15s,background .15s;min-height:120px}
+.add-cat-card:hover{border-color:var(--pink);background:#fff8fa}
+.add-cat-label{font-size:11px;color:var(--muted);font-weight:700}
+.mem-hint{font-size:10px;color:#c8a0b8;margin-top:20px;text-align:center;letter-spacing:1px}
+
+/* ── modal ── */
+.overlay{position:fixed;inset:0;background:rgba(180,140,160,.25);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(4px)}
+.modal{background:#fff5f7;border:1.5px solid var(--border);border-radius:20px;padding:28px 28px 24px;width:90%;max-width:380px;box-shadow:0 8px 40px rgba(200,120,160,.15);max-height:90vh;overflow-y:auto}
+.modal-title{font-size:14px;font-weight:700;color:#c47090;margin-bottom:18px;letter-spacing:1px}
+.field{margin-bottom:12px}
+.field-label{font-size:10px;color:#b08898;letter-spacing:1px;margin-bottom:4px;font-weight:600}
+.field input,.field select{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--text);font-family:inherit;outline:none}
+.field input:focus,.field select:focus{border-color:var(--pink)}
+.flag-grid{display:flex;flex-wrap:wrap;gap:6px}
+.flag-opt{font-size:20px;cursor:pointer;padding:3px 5px;border-radius:6px;border:1.5px solid transparent;transition:all .1s}
+.flag-opt.sel{background:#fce0ec;border-color:var(--pink)}
+.color-grid{display:flex;gap:6px;flex-wrap:wrap}
+.color-dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color .1s}
+.color-dot.sel{border-color:#9a5070}
+.modal-btns{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">2026 — 2027 · HAPPY TRAVEL LIFE</div>
+    <h1 class="header-title">The Adventure Project <em>of My Dream</em> ✦</h1>
+    <p class="header-sub">暮らすように旅する、記録アルバム</p>
+  </div>
+
+  <!-- LOCK ROW -->
+  <div class="lock-row">
+    <div class="lock-badge" id="lockBadge" onclick="toggleLockUI()">
+      <span id="lockIcon">🔒</span>
+      <span id="lockText">閲覧モード · View Only</span>
+    </div>
+    <div class="pw-form" id="pwForm" style="display:none">
+      <input class="pw-input" type="password" id="pwInput" placeholder="パスワード" onkeydown="if(event.key==='Enter')checkPw()">
+      <button class="btn btn-pink" onclick="checkPw()">Enter</button>
+    </div>
+    <span id="editHint" style="font-size:10px;color:var(--muted);display:none">✏️ 編集モード · Edit Mode</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" id="tab-timeline" onclick="switchTab('timeline')">🗓 Timeline</button>
+    <button class="tab" id="tab-memories" onclick="switchTab('memories')">✨ 記録 · Memories</button>
+  </div>
+
+  <!-- TIMELINE TAB -->
+  <div id="panel-timeline">
+    <div class="tl-scroll">
+      <div class="tl-inner" id="tlInner">
+        <div class="tl-months" id="tlMonths"></div>
+        <div id="divider2027" class="divider-2027" style="display:none">
+          <div class="divider-label">2027</div>
+        </div>
+        <div class="trip-rows" id="tripRows"></div>
+        <div class="goals-row">
+          <div class="goals-label">GOALS</div>
+          <div class="goals-track" id="goalsTrack">
+            <div class="goals-line"></div>
+            <div id="todayLine" class="today-line" style="display:none">
+              <div class="today-text">TODAY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+  </div>
+
+  <!-- MEMORIES TAB -->
+  <div id="panel-memories" style="display:none">
+    <div class="mem-hero">
+      <div class="mem-total" id="totalExp">0</div>
+      <div>
+        <div class="mem-hero-text">TOTAL EXPERIENCES</div>
+        <div class="mem-hero-sub">今まで体験してきたこと</div>
+      </div>
+    </div>
+    <div class="counter-grid" id="counterGrid"></div>
+    <p class="mem-hint">✦ タップして記録を更新 · Tap +/− to update your count ✦</p>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" style="display:none" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ─── PASSWORD ────────────────────────────────────────────────────────────────
+const PASSWORD = "hapi0316"; // ← ここを変更してください
+
+let isEdit = false;
+
+function toggleLockUI() {
+  if (isEdit) { lock(); return; }
+  const f = document.getElementById('pwForm');
+  f.style.display = f.style.display === 'none' ? 'flex' : 'none';
+  if (f.style.display === 'flex') document.getElementById('pwInput').focus();
+}
+function checkPw() {
+  if (document.getElementById('pwInput').value === PASSWORD) {
+    unlock();
+  } else {
+    document.getElementById('pwInput').style.borderColor = '#e87090';
+    setTimeout(() => document.getElementById('pwInput').style.borderColor = '', 800);
+  }
+}
+function unlock() {
+  isEdit = true;
+  document.getElementById('pwForm').style.display = 'none';
+  document.getElementById('pwInput').value = '';
+  const b = document.getElementById('lockBadge');
+  b.classList.add('unlocked');
+  b.innerHTML = '<span>🔓</span><span>編集モード · Edit Mode ON</span>';
+  document.getElementById('editHint').style.display = 'inline';
+  render();
+}
+function lock() {
+  isEdit = false;
+  const b = document.getElementById('lockBadge');
+  b.classList.remove('unlocked');
+  b.innerHTML = '<span id="lockIcon">🔒</span><span id="lockText">閲覧モード · View Only</span>';
+  document.getElementById('editHint').style.display = 'none';
+  render();
+}
+
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const TL_START = new Date("2026-06-11");
+const TL_END   = new Date("2027-06-30");
+const TOTAL_D  = Math.ceil((TL_END - TL_START) / 864e5);
+
+const PALETTE = ["#E8A0BF","#C9A0DC","#A8D8B9","#F7C59F","#9EC8E8","#FFB7C5","#D4B8E0","#B5D8CC"];
+const FLAGS = [
+  {f:"🇮🇩",n:"Indonesia"},{f:"🇻🇳",n:"Vietnam"},{f:"🇹🇭",n:"Thailand"},
+  {f:"🇦🇺",n:"Australia"},{f:"🇵🇭",n:"Philippines"},{f:"🇯🇵",n:"Japan"},
+  {f:"🇲🇾",n:"Malaysia"},{f:"🇸🇬",n:"Singapore"},{f:"🇰🇭",n:"Cambodia"},
+  {f:"🇱🇰",n:"Sri Lanka"},{f:"🇮🇳",n:"India"},{f:"🇳🇿",n:"New Zealand"},
+  {f:"🇵🇹",n:"Portugal"},{f:"🇪🇸",n:"Spain"},{f:"🇫🇷",n:"France"},
+  {f:"🇮🇹",n:"Italy"},{f:"🇲🇽",n:"Mexico"},{f:"🇺🇸",n:"USA"},{f:"🇬🇧",n:"UK"},
+  {f:"🇰🇷",n:"Korea"},{f:"🇹🇼",n:"Taiwan"},{f:"🇲🇻",n:"Maldives"},
+];
+
+const DEFAULT_TRIPS = [
+  {id:1,city:"BALI",       flag:"🇮🇩",start:"2026-06-11",end:"2026-10-06",color:"#E8A0BF",days:120},
+  {id:2,city:"HANOI",      flag:"🇻🇳",start:"2026-10-07",end:"2026-11-07",color:"#C9A0DC",days:30},
+  {id:3,city:"CHIENGMAI",  flag:"🇹🇭",start:"2026-11-08",end:"2026-12-08",color:"#A8D8B9",days:30},
+  {id:4,city:"HO CHI MINH/DALAT",flag:"🇻🇳",start:"2026-12-08",end:"2027-01-18",color:"#F7C59F",days:41},
+  {id:5,city:"GOLD COAST", flag:"🇦🇺",start:"2027-01-18",end:"2027-02-28",color:"#9EC8E8",days:42},
+  {id:6,city:"BALI",       flag:"🇮🇩",start:"2027-03-01",end:"2027-03-15",color:"#E8A0BF",days:14},
+  {id:7,city:"BORACAY",    flag:"🇵🇭",start:"2027-03-16",end:"2027-03-30",color:"#FFB7C5",days:14},
+  {id:8,city:"DA NAN",     flag:"🇻🇳",start:"2027-04-01",end:"2027-05-31",color:"#C9A0DC",days:45},
+];
+const DEFAULT_GOALS = [
+  {id:1,date:"2026-08-01",en:"TikTok JP 1K",ja:"TikTok JP 1千人",badge:"1K",  color:"#E8A0BF"},
+  {id:2,date:"2026-10-01",en:"TikTok JP 5K",ja:"TikTok JP 5千人",badge:"5K",  color:"#F7C59F"},
+  {id:3,date:"2027-01-01",en:"TikTok JP 10K",ja:"TikTok JP 1万人",badge:"10K",color:"#A8D8B9"},
+  {id:4,date:"2027-03-01",en:"YouTube JP 1K",ja:"YouTube JP 1千人",badge:"1K YT",color:"#9EC8E8"},
+];
+const DEFAULT_CATS = [
+  {key:"spa",       icon:"💆",en:"Spa",          ja:"スパ"},
+  {key:"cafe",      icon:"☕",en:"Café",         ja:"カフェ"},
+  {key:"restaurant",icon:"🍽️",en:"Restaurant",  ja:"レストラン"},
+  {key:"warung",    icon:"🌴",en:"Local Warung", ja:"ワルン"},
+  {key:"yoga",      icon:"🧘",en:"Yoga / Pilates",ja:"ヨガ/ピラティス"},
+  {key:"market",    icon:"🛒",en:"Supermarket",  ja:"スーパー"},
+  {key:"beach",     icon:"🏖️",en:"Beach",       ja:"ビーチ"},
+  {key:"tour",      icon:"🗺️",en:"Tour",        ja:"ツアー"},
+  {key:"fortune",   icon:"🔮",en:"Fortune",      ja:"占い"},
+  {key:"people",    icon:"🤝",en:"People met",   ja:"出会った人"},
+  {key:"cat",       icon:"🐱",en:"Cats met",     ja:"出会った猫"},
+  {key:"dog",       icon:"🐶",en:"Dogs met",     ja:"出会った犬"},
+  {key:"animal",    icon:"🦋",en:"Other animals",ja:"その他動物"},
+];
+
+// ─── STATE (localStorage) ────────────────────────────────────────────────────
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch { return def; }
+}
+function save(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+let trips    = load('hap_trips',    DEFAULT_TRIPS);
+let goals    = load('hap_goals',    DEFAULT_GOALS);
+let cats     = load('hap_cats',     DEFAULT_CATS);
+let counters = load('hap_counters', {});
+
+function saveAll() {
+  save('hap_trips', trips);
+  save('hap_goals', goals);
+  save('hap_cats',  cats);
+  save('hap_counters', counters);
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function dayOff(ds) { return Math.max(0, Math.ceil((new Date(ds) - TL_START) / 864e5)); }
+function pct(d)     { return (d / TOTAL_D) * 100; }
+function fd(ds)     { const d=new Date(ds); return `${d.getMonth()+1}/${d.getDate()}`; }
+
+const MONTHS_EN = ["Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+let currentTab = 'timeline';
+function switchTab(t) {
+  currentTab = t;
+  ['timeline','memories'].forEach(x => {
+    document.getElementById('panel-'+x).style.display = x===t ? 'block' : 'none';
+    document.getElementById('tab-'+x).classList.toggle('active', x===t);
+  });
+  render();
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function render() {
+  if (currentTab === 'timeline') renderTimeline();
+  else renderMemories();
+}
+
+function renderTimeline() {
+  // Month labels
+  const mEl = document.getElementById('tlMonths');
+  mEl.innerHTML = '';
+  for (let i=0; i<13; i++) {
+    const d = new Date("2026-06-01"); d.setMonth(d.getMonth()+i);
+    const off = pct(dayOff(d.toISOString().split('T')[0]));
+    const lbl = document.createElement('div');
+    lbl.className = 'month-label';
+    lbl.style.left = off+'%';
+    lbl.textContent = MONTHS_EN[i];
+    mEl.appendChild(lbl);
+  }
+
+  // 2027 divider
+  const div27 = document.getElementById('divider2027');
+  const x27 = pct(dayOff("2027-01-01"));
+  div27.style.display = 'block';
+  div27.style.left = `calc(140px + ${x27/100*(820-140)}px)`;
+
+  // Trip rows
+  const rows = document.getElementById('tripRows');
+  rows.innerHTML = '';
+  trips.forEach(trip => {
+    const sp = pct(dayOff(trip.start));
+    const wp = pct(dayOff(trip.end) - dayOff(trip.start));
+    const row = document.createElement('div'); row.className='trip-row';
+    row.innerHTML = `
+      <div class="trip-label">${trip.flag} ${trip.city}</div>
+      <div class="trip-track">
+        <div class="track-bg"></div>
+        <div class="trip-bar" style="left:${sp}%;width:${wp}%;background:${trip.color};box-shadow:0 2px 8px ${trip.color}80"
+          ${isEdit?`onclick="openEditTrip(${trip.id})"`:''}
+          title="${isEdit?'クリックして編集':''}">
+          <span>${trip.days}d · ${fd(trip.start)}→${fd(trip.end)}</span>
+        </div>
+      </div>`;
+    rows.appendChild(row);
+  });
+
+  // Goals
+  const gt = document.getElementById('goalsTrack');
+  // remove old pins
+  gt.querySelectorAll('.goal-pin').forEach(e=>e.remove());
+  // today
+  const today = new Date(); const todayOff = dayOff(today.toISOString().split('T')[0]);
+  const tl = document.getElementById('todayLine');
+  if (todayOff >= 0 && todayOff <= TOTAL_D) {
+    tl.style.display='block'; tl.style.left = pct(todayOff)+'%';
+  }
+  goals.forEach(g => {
+    const x = pct(dayOff(g.date));
+    const pin = document.createElement('div');
+    pin.className='goal-pin'; pin.style.left=x+'%';
+    if(isEdit) pin.onclick = () => openEditGoal(g.id);
+    pin.innerHTML=`
+      <div class="goal-badge" style="background:${g.color};box-shadow:0 2px 8px ${g.color}80">${g.badge}</div>
+      <div class="goal-line" style="background:${g.color}"></div>
+      <div class="goal-dot"  style="background:${g.color}"></div>
+      <div class="goal-text">${g.ja||g.en}</div>`;
+    gt.appendChild(pin);
+  });
+
+  // Stats
+  const sr = document.getElementById('statsRow');
+  const countries = new Set(trips.map(t=>t.flag)).size;
+  sr.innerHTML = `
+    ${[['旅先数 / Trips', trips.length],['合計日数 / Total Days', trips.reduce((s,t)=>s+t.days,0)],
+       ['国数 / Countries', countries],['目標 / Goals', goals.length]]
+      .map(([l,v])=>`<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('')}
+    ${isEdit?`<div class="btn-row">
+      <button class="btn btn-soft" onclick="openAddTrip()">+ 旅先追加</button>
+      <button class="btn btn-pink" onclick="openAddGoal()">+ ゴール追加</button>
+    </div>`:''}`;
+}
+
+function renderMemories() {
+  const total = cats.reduce((s,c)=>(s+(counters[c.key]||0)),0);
+  document.getElementById('totalExp').textContent = total;
+
+  const grid = document.getElementById('counterGrid');
+  grid.innerHTML = '';
+  cats.forEach(cat => {
+    const cnt = counters[cat.key]||0;
+    const card = document.createElement('div');
+    card.className='counter-card';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="cat-icon">${cat.icon}</div>
+        ${isEdit?`<button class="btn" style="background:none;border:none;color:#daa;font-size:14px;cursor:pointer;padding:0" onclick="deleteCat('${cat.key}')">✕</button>`:''}
+      </div>
+      <div><div class="cat-en">${cat.en}</div><div class="cat-ja">${cat.ja}</div></div>
+      <div class="counter-row">
+        <button class="inc-btn" style="background:#fce0ec;color:#c090a8" onclick="bump('${cat.key}',-1)">−</button>
+        <div class="count-num">${cnt}</div>
+        <button class="inc-btn" style="background:var(--pink);color:#fff" onclick="bump('${cat.key}',1)">+</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  if (isEdit) {
+    const addCard = document.createElement('div');
+    addCard.className='add-cat-card';
+    addCard.onclick = openAddCat;
+    addCard.innerHTML=`<div style="font-size:28px">＋</div><div class="add-cat-label">カテゴリ追加<br><span style="font-weight:400;font-size:10px">Add Category</span></div>`;
+    grid.appendChild(addCard);
+  }
+}
+
+function bump(key, delta) {
+  counters[key] = Math.max(0, (counters[key]||0)+delta);
+  saveAll(); renderMemories();
+}
+function deleteCat(key) {
+  if (!confirm('このカテゴリを削除しますか？')) return;
+  cats = cats.filter(c=>c.key!==key);
+  saveAll(); renderMemories();
+}
+
+// ─── MODAL HELPERS ───────────────────────────────────────────────────────────
+function openModal(title, body) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('overlay').style.display = 'flex';
+}
+function closeModal() { document.getElementById('overlay').style.display='none'; }
+
+function colorPicker(selectedColor, onchangeExpr) {
+  return `<div class="color-grid">${PALETTE.map(c=>
+    `<div class="color-dot${c===selectedColor?' sel':''}" style="background:${c}" onclick="${onchangeExpr}('${c}')"></div>`
+  ).join('')}</div>`;
+}
+function flagPicker(selectedFlag, onclickExpr) {
+  return `<div class="flag-grid">${FLAGS.map(f=>
+    `<div class="flag-opt${f.f===selectedFlag?' sel':''}" title="${f.n}" onclick="${onclickExpr}('${f.f}')">${f.f}</div>`
+  ).join('')}</div>`;
+}
+
+// ─── TRIP MODALS ─────────────────────────────────────────────────────────────
+let _et = null; // editing trip temp
+function openEditTrip(id) {
+  _et = {...trips.find(t=>t.id===id)};
+  renderEditTripModal();
+}
+function renderEditTripModal() {
+  openModal(`${_et.flag} ${_et.city} を編集`, `
+    <div class="field"><div class="field-label">都市名 / City</div>
+      <input value="${_et.city}" oninput="_et.city=this.value;document.getElementById('etTitle').textContent=_et.flag+' '+_et.city"></div>
+    <div class="field"><div class="field-label">国旗 / Country</div>${flagPicker(_et.flag,'_setETFlag')}</div>
+    <div class="field"><div class="field-label">開始日 / Start</div><input type="date" value="${_et.start}" oninput="_et.start=this.value"></div>
+    <div class="field"><div class="field-label">終了日 / End</div><input type="date" value="${_et.end}" oninput="_et.end=this.value"></div>
+    <div class="field"><div class="field-label">日数 / Days</div><input type="number" value="${_et.days}" oninput="_et.days=+this.value"></div>
+    <div class="field"><div class="field-label">カラー / Color</div>${colorPicker(_et.color,'_setETColor')}</div>
+    <div class="modal-btns">
+      <button class="btn btn-pink" onclick="saveEditTrip()">保存 Save</button>
+      <button class="btn btn-danger" onclick="deleteTrip(${_et.id})">削除 Delete</button>
+      <button class="btn btn-soft" onclick="closeModal()">戻る</button>
+    </div>`);
+  document.querySelector('.modal-title').id='etTitle';
+}
+function _setETFlag(f){ _et.flag=f; renderEditTripModal(); }
+function _setETColor(c){ _et.color=c; renderEditTripModal(); }
+function saveEditTrip(){ trips=trips.map(t=>t.id===_et.id?_et:t); saveAll(); closeModal(); render(); }
+function deleteTrip(id){ trips=trips.filter(t=>t.id!==id); saveAll(); closeModal(); render(); }
+
+let _nt = null;
+function openAddTrip() {
+  _nt={id:Date.now(),city:"",flag:"🇮🇩",start:"2026-07-01",end:"2026-07-15",color:"#E8A0BF",days:14};
+  renderAddTripModal();
+}
+function renderAddTripModal() {
+  openModal("＋ 旅先を追加 / Add Destination", `
+    <div class="field"><div class="field-label">都市名 / City</div>
+      <input placeholder="e.g. SEOUL" oninput="_nt.city=this.value"></div>
+    <div class="field"><div class="field-label">国旗 / Country</div>${flagPicker(_nt.flag,'_setNTFlag')}</div>
+    <div class="field"><div class="field-label">開始日 / Start</div><input type="date" value="${_nt.start}" oninput="_nt.start=this.value"></div>
+    <div class="field"><div class="field-label">終了日 / End</div><input type="date" value="${_nt.end}" oninput="_nt.end=this.value"></div>
+    <div class="field"><div class="field-label">日数 / Days</div><input type="number" value="${_nt.days}" oninput="_nt.days=+this.value"></div>
+    <div class="field"><div class="field-label">カラー / Color</div>${colorPicker(_nt.color,'_setNTColor')}</div>
+    <div class="modal-btns">
+      <button class="btn btn-pink" onclick="saveAddTrip()">追加 Add</button>
+      <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
+    </div>`);
+}
+function _setNTFlag(f){ _nt.flag=f; renderAddTripModal(); }
+function _setNTColor(c){ _nt.color=c; renderAddTripModal(); }
+function saveAddTrip(){ if(!_nt.city) return; trips.push(_nt); saveAll(); closeModal(); render(); }
+
+// ─── GOAL MODALS ─────────────────────────────────────────────────────────────
+let _eg = null;
+function openEditGoal(id) {
+  _eg = {...goals.find(g=>g.id===id)};
+  renderEditGoalModal();
+}
+function renderEditGoalModal() {
+  openModal("ゴールを編集 / Edit Goal", `
+    <div class="field"><div class="field-label">日付 / Date</div><input type="date" value="${_eg.date}" oninput="_eg.date=this.value"></div>
+    <div class="field"><div class="field-label">ラベル EN</div><input value="${_eg.en||''}" placeholder="TikTok 5K" oninput="_eg.en=this.value"></div>
+    <div class="field"><div class="field-label">ラベル JP</div><input value="${_eg.ja||''}" placeholder="TikTok 5千人" oninput="_eg.ja=this.value"></div>
+    <div class="field"><div class="field-label">バッジ / Badge</div><input value="${_eg.badge||''}" placeholder="5K" oninput="_eg.badge=this.value"></div>
+    <div class="field"><div class="field-label">カラー / Color</div>${colorPicker(_eg.color,'_setEGColor')}</div>
+    <div class="modal-btns">
+      <button class="btn btn-pink" onclick="saveEditGoal()">保存 Save</button>
+      <button class="btn btn-danger" onclick="deleteGoal(${_eg.id})">削除 Delete</button>
+      <button class="btn btn-soft" onclick="closeModal()">戻る</button>
+    </div>`);
+}
+function _setEGColor(c){ _eg.color=c; renderEditGoalModal(); }
+function saveEditGoal(){ goals=goals.map(g=>g.id===_eg.id?_eg:g); saveAll(); closeModal(); render(); }
+function deleteGoal(id){ goals=goals.filter(g=>g.id!==id); saveAll(); closeModal(); render(); }
+
+let _ng = null;
+function openAddGoal() {
+  _ng={id:Date.now(),date:"2026-09-01",en:"",ja:"",badge:"",color:"#E8A0BF"};
+  renderAddGoalModal();
+}
+function renderAddGoalModal() {
+  openModal("＋ ゴールを追加 / Add Goal", `
+    <div class="field"><div class="field-label">日付 / Date</div><input type="date" value="${_ng.date}" oninput="_ng.date=this.value"></div>
+    <div class="field"><div class="field-label">ラベル EN</div><input placeholder="Instagram 1K" oninput="_ng.en=this.value"></div>
+    <div class="field"><div class="field-label">ラベル JP</div><input placeholder="インスタ 1千人" oninput="_ng.ja=this.value"></div>
+    <div class="field"><div class="field-label">バッジ / Badge</div><input placeholder="1K" oninput="_ng.badge=this.value"></div>
+    <div class="field"><div class="field-label">カラー / Color</div>${colorPicker(_ng.color,'_setNGColor')}</div>
+    <div class="modal-btns">
+      <button class="btn btn-pink" onclick="saveAddGoal()">追加 Add</button>
+      <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
+    </div>`);
+}
+function _setNGColor(c){ _ng.color=c; renderAddGoalModal(); }
+function saveAddGoal(){ if(!_ng.en&&!_ng.ja) return; goals.push(_ng); saveAll(); closeModal(); render(); }
+
+// ─── CATEGORY MODALS ─────────────────────────────────────────────────────────
+let _nc = null;
+function openAddCat() {
+  _nc={key:'cat_'+Date.now(),icon:"✨",en:"",ja:""};
+  openModal("＋ カテゴリ追加 / Add Category", `
+    <div class="field"><div class="field-label">アイコン / Icon (絵文字)</div>
+      <input id="ncIcon" value="✨" maxlength="2" style="font-size:20px;text-align:center;width:60px" oninput="_nc.icon=this.value"></div>
+    <div class="field"><div class="field-label">名前 EN</div><input placeholder="e.g. Hiking" oninput="_nc.en=this.value"></div>
+    <div class="field"><div class="field-label">名前 JP</div><input placeholder="例：ハイキング" oninput="_nc.ja=this.value"></div>
+    <div class="modal-btns">
+      <button class="btn btn-pink" onclick="saveAddCat()">追加 Add</button>
+      <button class="btn btn-soft" onclick="closeModal()">キャンセル</button>
+    </div>`);
+}
+function saveAddCat(){ if(!_nc.en&&!_nc.ja) return; cats.push(_nc); saveAll(); closeModal(); renderMemories(); }
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
